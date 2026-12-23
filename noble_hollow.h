@@ -5,7 +5,6 @@
 #include <vector>
 
 void interpolation_search_uniform();
-void sum_evens();
 void check_orthogonal_rows();
 void count_csv_fields_quoted();
 

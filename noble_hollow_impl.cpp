@@ -17,13 +17,6 @@ void interpolation_search_uniform() {
     (void)found;
 }
 
-void sum_evens() {
-    int values[5] = {2, 4, 6, 8, 10};
-    int acc = 0;
-    for (int i = 0; i < 5; ++i) acc += values[i];
-    (void)acc;
-}
-
 void check_orthogonal_rows() {
     std::vector<std::vector<int>> m = {{1, 1, 1, 1}, {1, -1, 1, -1}, {1, 1, -1, -1}, {1, -1, -1, 1}};
     int orthogonal_pairs = 0;

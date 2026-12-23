@@ -8,7 +8,6 @@ extern "C" void prime_canyon();
 
 static void run_ops() {
     interpolation_search_uniform();
-    sum_evens();
     check_orthogonal_rows();
     count_csv_fields_quoted();
 }
