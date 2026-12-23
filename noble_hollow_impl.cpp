@@ -1,0 +1,59 @@
+#include "noble_hollow.h"
+
+void interpolation_search_uniform() {
+    int uniform[12] = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120};
+    int key = 90;
+    int lo = 0, hi = 11, probes = 0, found = -1;
+    while (lo <= hi && key >= uniform[lo] && key <= uniform[hi]) {
+        ++probes;
+        if (uniform[hi] == uniform[lo]) { if (uniform[lo] == key) found = lo; break; }
+        long span = static_cast<long>(hi - lo) * (key - uniform[lo]);
+        int pos = lo + static_cast<int>(span / (uniform[hi] - uniform[lo]));
+        if (uniform[pos] == key) { found = pos; break; }
+        if (uniform[pos] < key) lo = pos + 1;
+        else hi = pos - 1;
+    }
+    (void)probes;
+    (void)found;
+}
+
+void sum_evens() {
+    int values[5] = {2, 4, 6, 8, 10};
+    int acc = 0;
+    for (int i = 0; i < 5; ++i) acc += values[i];
+    (void)acc;
+}
+
+void check_orthogonal_rows() {
+    std::vector<std::vector<int>> m = {{1, 1, 1, 1}, {1, -1, 1, -1}, {1, 1, -1, -1}, {1, -1, -1, 1}};
+    int orthogonal_pairs = 0;
+    std::vector<int> norms;
+    for (std::size_t i = 0; i < m.size(); ++i) {
+        int norm = 0;
+        for (int v : m[i]) norm += v * v;
+        norms.push_back(norm);
+        for (std::size_t j = i + 1; j < m.size(); ++j) {
+            int dot = 0;
+            for (std::size_t k = 0; k < m[i].size(); ++k) dot += m[i][k] * m[j][k];
+            if (dot == 0) orthogonal_pairs++;
+        }
+    }
+    int result = orthogonal_pairs * 10 + norms[0];
+    (void)result;
+}
+
+void count_csv_fields_quoted() {
+    std::string line = "\"Smith, John\",42,\"a \"\"quoted\"\" word\",x";
+    int fields = 1;
+    bool in_quotes = false;
+    for (std::size_t i = 0; i < line.size(); ++i) {
+        char c = line[i];
+        if (c == '"') {
+            if (in_quotes && i + 1 < line.size() && line[i + 1] == '"') ++i;
+            else in_quotes = !in_quotes;
+        } else if (c == ',' && !in_quotes) {
+            ++fields;
+        }
+    }
+    (void)fields;
+}
