@@ -10,6 +10,8 @@ static void run_ops() {
     interpolation_search_uniform();
     check_orthogonal_rows();
     count_csv_fields_quoted();
+    sum_evens();
+    pack_bcd_digits();
 }
 
 int main() {
