@@ -68,3 +68,32 @@ void pack_bcd_digits() {
     (void)packed;
     (void)nibble_count;
 }
+
+void compute_hofstadter_q_sequence() {
+    const int n = 50;
+    std::vector<int> q(n + 1, 0);
+    q[1] = 1;
+    q[2] = 1;
+    for (int k = 3; k <= n; ++k) {
+        q[static_cast<std::size_t>(k)] = q[static_cast<std::size_t>(k - q[static_cast<std::size_t>(k - 1)])] + q[static_cast<std::size_t>(k - q[static_cast<std::size_t>(k - 2)])];
+    }
+    (void)q[static_cast<std::size_t>(n)];
+}
+
+void check_isomorphic_strings() {
+    std::string s = "paper", t = "title";
+    int map_st[256], map_ts[256];
+    for (int i = 0; i < 256; ++i) { map_st[i] = -1; map_ts[i] = -1; }
+    bool isomorphic = s.size() == t.size();
+    for (std::size_t i = 0; i < s.size() && isomorphic; ++i) {
+        unsigned char a = static_cast<unsigned char>(s[i]);
+        unsigned char b = static_cast<unsigned char>(t[i]);
+        if (map_st[a] == -1 && map_ts[b] == -1) {
+            map_st[a] = b;
+            map_ts[b] = a;
+        } else if (map_st[a] != b || map_ts[b] != a) {
+            isomorphic = false;
+        }
+    }
+    (void)isomorphic;
+}

@@ -9,5 +9,7 @@ void check_orthogonal_rows();
 void count_csv_fields_quoted();
 void sum_evens();
 void pack_bcd_digits();
+void compute_hofstadter_q_sequence();
+void check_isomorphic_strings();
 
 #endif

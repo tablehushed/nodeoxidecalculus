@@ -12,6 +12,8 @@ static void run_ops() {
     count_csv_fields_quoted();
     sum_evens();
     pack_bcd_digits();
+    compute_hofstadter_q_sequence();
+    check_isomorphic_strings();
 }
 
 int main() {
