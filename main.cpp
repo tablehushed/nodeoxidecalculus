@@ -10,11 +10,9 @@ static void run_ops() {
     interpolation_search_uniform();
     check_orthogonal_rows();
     count_csv_fields_quoted();
-    sum_evens();
     pack_bcd_digits();
     compute_hofstadter_q_sequence();
     check_isomorphic_strings();
-    detect_powerful_number();
     roman_numeral_to_integer();
 }
 
