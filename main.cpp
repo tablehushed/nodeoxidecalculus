@@ -13,6 +13,8 @@ static void run_ops() {
     pack_bcd_digits();
     compute_hofstadter_q_sequence();
     check_isomorphic_strings();
+    sum_evens();
+    detect_powerful_number();
 }
 
 int main() {
