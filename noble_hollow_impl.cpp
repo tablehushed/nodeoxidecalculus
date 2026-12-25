@@ -90,21 +90,3 @@ void check_isomorphic_strings() {
     }
     (void)isomorphic;
 }
-
-void roman_numeral_to_integer() {
-    std::string roman = "MCMXCIV";
-    const std::string symbols = "IVXLCDM";
-    const int values[7] = {1, 5, 10, 50, 100, 500, 1000};
-    int total = 0;
-    for (std::size_t i = 0; i < roman.size(); ++i) {
-        std::size_t p = symbols.find(roman[i]);
-        int v = p == std::string::npos ? 0 : values[p];
-        int next = 0;
-        if (i + 1 < roman.size()) {
-            std::size_t q = symbols.find(roman[i + 1]);
-            next = q == std::string::npos ? 0 : values[q];
-        }
-        total += (v < next) ? -v : v;
-    }
-    (void)total;
-}

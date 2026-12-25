@@ -10,6 +10,5 @@ void count_csv_fields_quoted();
 void pack_bcd_digits();
 void compute_hofstadter_q_sequence();
 void check_isomorphic_strings();
-void roman_numeral_to_integer();
 
 #endif
