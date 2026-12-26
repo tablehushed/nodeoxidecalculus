@@ -90,23 +90,3 @@ void check_isomorphic_strings() {
     }
     (void)isomorphic;
 }
-
-void sum_evens() {
-    int values[5] = {2, 4, 6, 8, 10};
-    int acc = 0;
-    for (int i = 0; i < 5; ++i) acc += values[i];
-    (void)acc;
-}
-
-void detect_powerful_number() {
-    int n = 3600;
-    bool powerful = false;
-    for (int a = 1; a * a <= n && !powerful; ++a) {
-        if (n % (a * a) != 0) continue;
-        int rest = n / (a * a);
-        for (int b = 1; b * b * b <= rest; ++b) {
-            if (b * b * b == rest) powerful = true;
-        }
-    }
-    (void)powerful;
-}
